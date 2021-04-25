@@ -17,5 +17,5 @@
 **Reason**: Some game engines do not support segment scale compensate. Piper's rigging system does not support it either. Turning segment scale compensate off makes the rigs/animations more compatible with game engines.
 6. Preferred angle must be set on joints that will be driven by IK. The names of these joints is found in piper_config.required_preferred_angle.  
 **Reason**: Piper's rigging system uses the sign of the set preferred angle attribute to figure out which way the joint will bend.  
-7. Joint must have bind matrix attributes.  
-**Reason**: Piper's rigging system manages reference retargeting with offset controls via naming convention and the bind attributes found on joints.
+7. Joint must have bind length attribute.  
+**Reason**: Piper's rigging system manages reference retargeting with offset controls via a second reference used as the bind pose. To save on the amount of nodes in scene, bone length is hardcoded through script and saved as a custom attribute on the joint itself.
